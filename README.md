@@ -1,5 +1,7 @@
 # Everything Everything
 
+**Website, with step-by-step setup: <https://wayanlw.github.io/everything-everything/>**
+
 A small companion for **[Everything](https://www.voidtools.com/)**, the instant file search by **[voidtools](https://www.voidtools.com/)** (David Carpenter). All of the searching is Everything's work. Thank you, voidtools team.
 
 This project is independent and is not made or endorsed by voidtools.
@@ -23,7 +25,7 @@ Download `everything-everything.exe` from the latest release and run it. To buil
 
 Double-click the tray icon.
 
-- General: start with Windows, location of `Everything.exe`.
+- General: start with Windows (on by default, can be turned off), location of `Everything.exe`.
 - Jump to folder: shortcut, right-click menu entry, folders only, sort order.
 - Paste path: shortcut, quotes, keep on clipboard.
 
