@@ -22,7 +22,12 @@ p { margin:0 0 1em; }
 header,footer { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem; padding-block:1.1rem; }
 .brand { display:flex; align-items:center; gap:.6rem; font-weight:700; color:var(--ink); text-decoration:none; }
 nav { display:flex; gap:1.4rem; } nav a { color:var(--muted); text-decoration:none; }
-.hero { display:grid; grid-template-columns:1fr 1fr; gap:3rem; align-items:center; padding-block:clamp(2rem,6vw,4.5rem); }
+.hero { padding-block:clamp(2rem,5vw,3.5rem) 1.5rem; }
+.watch { padding-bottom:2rem; }
+figure.card { margin:0; min-width:0; padding:1.2rem; } .card h2 { font-size:1.35rem; }
+.watch .card + .card { margin-top:1.5rem; }
+.watch video { display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:10px; }
+.steps { margin:.9rem 0 0; padding-left:1.4rem; }
 .lede { font-size:1.2rem; color:var(--muted); }
 .action { display:inline-flex; align-items:center; min-height:48px; padding:0 1.3rem; border-radius:10px; background:var(--green); color:#fff; font-weight:650; text-decoration:none; }
 .small { font-size:.92rem; color:var(--muted); margin-top:.9rem; }
@@ -56,19 +61,36 @@ footer { border-top:1px solid var(--line); color:var(--muted); font-size:.95rem;
 </header>
 <main>
   <div class="hero wrap">
-    <div>
-      <h1>Stop clicking through folders to find your files.</h1>
-      <p class="lede">Find it with <a href="https://www.voidtools.com/">Everything</a>, press Enter, and your Save window goes to that folder, or the file’s location is typed into your chat or email.</p>
-      <a class="action" href="https://github.com/wayanlw/everything-everything/releases/latest/download/everything-everything.exe">Download for Windows</a>
-      <p class="small">A companion for <a href="https://www.voidtools.com/">Everything by voidtools</a>, which you need installed. Free. 1.4 MB.</p>
-    </div>
-    <div class="demo" role="img" aria-label="Example: a full file path pasted into a chat, and a Save As dialog moved to a project folder.">
-      <p class="label">Paste path, into a chat</p>
-      <div class="field">Please summarise "D:\Projects\Annual report\draft v3.docx"<span class="caret"></span></div>
-      <p class="label">Jump to folder, in Save As</p>
-      <div class="field">📁 D: › Projects › Annual report<br>File name: summary.docx</div>
-    </div>
+    <h1>Stop clicking through folders to find your files.</h1>
+    <p class="lede"><strong>Saving a file?</strong> Search for the folder, and your Save window goes there.<br>
+      <strong>Writing to someone, or an AI chat?</strong> Search for the file, and its location is typed for you.</p>
+    <a class="action" href="https://github.com/wayanlw/everything-everything/releases/latest/download/everything-everything.exe">Download for Windows</a>
+    <p class="small">Works with the free search tool <a href="https://www.voidtools.com/">Everything by voidtools</a>, which you need installed. Free. 1.4 MB.</p>
   </div>
+
+  <section class="wrap watch" id="watch" aria-label="Watch how it works">
+      <figure class="card">
+        <h2>Save into the right folder</h2>
+        <video src="jump.mp4" poster="jump.jpg" width="1280" height="484" autoplay muted loop playsinline controls preload="metadata" aria-label="Screen recording: in an Excel Save As window, a shortcut opens Everything, and the window jumps to the chosen folder."></video>
+        <ol class="steps">
+          <li>In your Save window, press your shortcut.</li>
+          <li>Type part of the name, click the result, then press Enter.</li>
+          <li>The Save window jumps to that folder.</li>
+        </ol>
+      </figure>
+      <figure class="card">
+        <h2>Type a file’s location</h2>
+        <video src="paste.mp4" poster="paste.jpg" width="1180" height="580" autoplay muted loop playsinline controls preload="metadata" aria-label="Screen recording: in an AI chat message, a shortcut opens Everything, and the chosen file’s full location appears in the message."></video>
+        <ol class="steps">
+          <li>Where you are typing, press your shortcut.</li>
+          <li>Type part of the name, click the result, then press Enter.</li>
+          <li>The file’s location appears in your message.</li>
+        </ol>
+        <p class="small">Only the location is typed, as text. The file itself is not sent.</p>
+      </figure>
+  </section>
+  <p class="wrap small">The shortcuts shown (Ctrl+Alt+F and Ctrl+Alt+E) are examples; you choose your own. The app presses Ctrl+Shift+C and Ctrl+V for you.</p>
+  <script>if (matchMedia('(prefers-reduced-motion:reduce)').matches) document.querySelectorAll('video').forEach(v => { v.autoplay = false; v.pause(); });</script>
 
   <section class="plain" id="problem">
     <div class="wrap">
@@ -123,14 +145,14 @@ footer { border-top:1px solid var(--line); color:var(--muted); font-size:.95rem;
           <li>Open the <a href="https://www.voidtools.com/downloads/">Everything download page</a>.</li>
           <li>Choose <strong>Download Installer</strong> (64-bit for most PCs).</li>
           <li>Open the downloaded file and accept the suggested options.</li>
-          <li>Open Everything once. If you see a list of your files, it is working.</li>
+          <li>Open Everything. If you see a list of your files, it is working. Leave it running: Everything Everything needs it.</li>
         </ol>
         <p>Already have it? Skip to step 2. <a href="https://www.voidtools.com/support/everything/">Everything help</a></p>
         <h3>2. Get Everything Everything</h3>
         <ol>
           <li><a href="https://github.com/wayanlw/everything-everything/releases/latest/download/everything-everything.exe">Download everything-everything.exe</a>.</li>
           <li>Move it from Downloads to a folder where it can stay, such as <code>Documents\Everything Everything</code>.</li>
-          <li>Double-click it. There is nothing to install.</li>
+          <li>Double-click it. There is nothing to install. If the settings window doesn’t open, install Microsoft’s free <a href="https://developer.microsoft.com/microsoft-edge/webview2/">WebView2 Runtime</a>.</li>
           <li>If Windows says “Windows protected your PC”, click <strong>More info</strong>, then <strong>Run anyway</strong>. This appears because the app is not code-signed.</li>
         </ol>
         <h3>3. Choose your shortcuts</h3>
