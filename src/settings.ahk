@@ -63,6 +63,18 @@ SetStartup(enabled) {
         FileCreateShortcut(A_AhkPath, StartupLink(), A_ScriptDir, '"' A_ScriptFullPath '"')
 }
 
+; Re-point the startup shortcut if the app was moved. A shortcut whose files still exist is left alone.
+RepairStartup() {
+    if !FileExist(StartupLink())
+        return
+    try {
+        FileGetShortcut(StartupLink(), &target, , &arguments)
+        ; In script mode the target is AutoHotkey and the script is the argument.
+        if !FileExist(target) || (arguments != "" && !FileExist(Trim(arguments, '"')))
+            SetStartup(true)
+    }
+}
+
 SetMenu(enabled) {
     command := A_IsCompiled ? '"' A_ScriptFullPath '" -jump' : '"' A_AhkPath '" "' A_ScriptFullPath '" -jump'
     icon := A_IsCompiled ? A_ScriptFullPath : A_ScriptDir "\..\assets\everything-everything.ico"
@@ -110,7 +122,7 @@ ShowSettings() {
         . ',"everything":' Json(Config.everything)
         . ',"jumpFoldersOnly":' (Config.jumpFoldersOnly ? "true" : "false")
         . ',"jumpSort":' Json(Config.jumpSort)
-        . ',"startup":' (FileExist(StartupLink()) ? "true" : "false")
+        . ',"startup":' (Config.firstRun || FileExist(StartupLink()) ? "true" : "false")   ; on by default
         . ',"menu":' (MenuEnabled() ? "true" : "false")
         . "}"
 

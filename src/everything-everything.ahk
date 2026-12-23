@@ -38,6 +38,7 @@ OnMessage(JumpMessage, (window, *) => SetTimer(() => StartJump(window), -10))
 OnMessage(QuitMessage, (*) => SetTimer(() => ExitApp(), -10))
 
 Config := LoadConfig()
+RepairStartup()
 
 if !A_IsCompiled
     TraySetIcon(A_ScriptDir "\..\assets\everything-everything.ico")
