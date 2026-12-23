@@ -1,0 +1,161 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  :root { --bg:#f3f3f3; --side:#ebebeb; --card:#fff; --text:#1b1b1b; --muted:#666; --line:#e0e0e0; --accent:#059669; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#202020; --side:#1a1a1a; --card:#2b2b2b; --text:#f2f2f2; --muted:#a6a6a6; --line:#3a3a3a; --accent:#34d399; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; height:100vh; display:flex; background:var(--bg); color:var(--text); font:13px "Segoe UI Variable","Segoe UI",sans-serif; user-select:none; }
+  nav { width:150px; flex:none; background:var(--side); padding:12px 8px; border-right:1px solid var(--line); }
+  nav button { display:block; width:100%; text-align:left; border:0; background:none; color:inherit; font:inherit; padding:7px 10px; border-radius:6px; margin-bottom:2px; cursor:pointer; }
+  nav button.on { background:var(--card); font-weight:600; box-shadow:inset 3px 0 var(--accent); }
+  .right { flex:1; display:flex; flex-direction:column; min-width:0; }
+  main { flex:1; overflow:auto; padding:16px 20px; }
+  section { display:none; } section.on { display:block; }
+  h1 { font-size:18px; margin:0 0 12px; }
+  .row { display:flex; justify-content:space-between; align-items:center; gap:16px; background:var(--card); border:1px solid var(--line); border-radius:8px; padding:10px 14px; margin-bottom:6px; min-height:52px; }
+  .row small { display:block; color:var(--muted); }
+  input[type=text], select { font:inherit; color:inherit; background:var(--bg); border:1px solid var(--line); border-radius:5px; padding:5px 8px; }
+  input.key { width:180px; text-align:center; cursor:pointer; }
+  input.key:focus { outline:2px solid var(--accent); }
+  input[type=checkbox] { appearance:none; width:38px; height:20px; border-radius:20px; border:1px solid var(--muted); position:relative; flex:none; cursor:pointer; }
+  input[type=checkbox]::after { content:""; position:absolute; left:3px; top:3px; width:12px; height:12px; border-radius:50%; background:var(--muted); transition:left .15s; }
+  input[type=checkbox]:checked { background:var(--accent); border-color:var(--accent); }
+  input[type=checkbox]:checked::after { left:21px; background:var(--card); }
+  footer { display:flex; justify-content:flex-end; align-items:center; gap:8px; padding:10px 20px; border-top:1px solid var(--line); }
+  #error { margin-right:auto; color:#e5484d; }
+  footer button, .row button { font:inherit; color:inherit; background:var(--card); border:1px solid var(--line); border-radius:5px; padding:5px 16px; cursor:pointer; }
+  footer button.primary { background:var(--accent); border-color:var(--accent); color:var(--card); font-weight:600; }
+  a { color:var(--accent); }
+</style>
+</head>
+<body>
+<nav>
+  <button class="on" data-page="general">General</button>
+  <button data-page="jump">Jump to folder</button>
+  <button data-page="paste">Paste path</button>
+  <button data-page="about">About</button>
+</nav>
+<div class="right">
+<main>
+  <section id="general" class="on">
+    <h1>General</h1>
+    <label class="row"><span>Start with Windows</span><input type="checkbox" id="startup"></label>
+    <div class="row">
+      <span>Everything.exe<small>Blank uses the running one</small></span>
+      <span><input type="text" id="everything" spellcheck="false"> <button id="browse">Browse</button></span>
+    </div>
+  </section>
+  <section id="jump">
+    <h1>Jump to folder</h1>
+    <div class="row"><span>Shortcut<small>Explorer, Open/Save dialogs and file managers. Backspace clears.</small></span><input type="text" class="key" id="jumpHotkey" readonly></div>
+    <label class="row"><span>Right-click menu entry<small>"Jump to folder..." on a folder's empty space</small></span><input type="checkbox" id="menu"></label>
+    <label class="row"><span>Search folders only</span><input type="checkbox" id="jumpFoldersOnly"></label>
+    <div class="row"><span>Sort results by</span>
+      <select id="jumpSort">
+        <option>Run Count</option><option>Date Run</option><option>Date Modified</option><option>Name</option><option>Path</option>
+        <option value="">Leave as Everything has it</option>
+      </select>
+    </div>
+  </section>
+  <section id="paste">
+    <h1>Paste path</h1>
+    <div class="row"><span>Shortcut<small>Works anywhere. Backspace clears.</small></span><input type="text" class="key" id="pasteHotkey" readonly></div>
+    <div class="row"><span>Quotes around the path</span>
+      <select id="quotes"><option value="never">Never</option><option value="spaces">Only if it has spaces</option><option value="always">Always</option></select>
+    </div>
+    <label class="row"><span>Keep the path on the clipboard<small>Otherwise your previous clipboard is restored</small></span><input type="checkbox" id="keepOnClipboard"></label>
+  </section>
+  <section id="about">
+    <h1>Everything Everything</h1>
+    <p>A companion for <b>Everything</b>, the file search by <b>voidtools</b> (David Carpenter).
+       All of the searching is Everything's work. Thank you, voidtools team.<br>
+       <a href="https://www.voidtools.com" target="_blank">voidtools.com</a></p>
+    <p>This app is independent and is not made or endorsed by voidtools.</p>
+    <p>Jump to folder follows the approach of <a href="https://github.com/gepruts/JumpToFolder" target="_blank">JumpToFolder</a> by NotNull.<br>
+       This window uses <a href="https://github.com/thqby/ahk2_lib" target="_blank">WebView2.ahk</a> by thqby and Microsoft Edge WebView2.<br>
+       Built with <a href="https://www.autohotkey.com" target="_blank">AutoHotkey</a>.</p>
+  </section>
+</main>
+<footer><span id="error"></span><button class="primary" id="save">Save</button><button id="cancel">Cancel</button></footer>
+</div>
+<script>
+const state = __STATE__;
+const $ = id => document.getElementById(id);
+const send = message => chrome.webview.postMessage(message);
+const toggles = ["startup", "menu", "jumpFoldersOnly", "keepOnClipboard"];
+const fields = ["everything", "jumpSort", "quotes"];
+const hotkeys = ["jumpHotkey", "pasteHotkey"];
+const named = { Space:"Space", Tab:"Tab", Enter:"Enter", Insert:"Insert", Delete:"Delete", Home:"Home", End:"End",
+  PageUp:"PgUp", PageDown:"PgDn", ArrowUp:"Up", ArrowDown:"Down", ArrowLeft:"Left", ArrowRight:"Right",
+  Backquote:"`", Minus:"-", Equal:"=", BracketLeft:"[", BracketRight:"]", Backslash:"\\",
+  Semicolon:";", Quote:"'", Comma:",", Period:".", Slash:"/" };
+
+function label(key) {
+  const [, mods, main] = key.match(/^([#^!+]*)(.*)$/);
+  if (!main) return "";
+  const names = { "#":"Win", "^":"Ctrl", "!":"Alt", "+":"Shift" };
+  return [...mods].map(m => names[m]).concat(main.length === 1 ? main.toUpperCase() : main).join(" + ");
+}
+
+function showKey(id, key) {
+  $(id).dataset.key = key;
+  $(id).value = label(key) || "Click, then press keys";
+}
+
+function keyName(code) {
+  let m;
+  if ((m = code.match(/^Key([A-Z])$/))) return m[1].toLowerCase();
+  if ((m = code.match(/^Digit(\d)$/))) return m[1];
+  if (/^(F\d+|Numpad\d)$/.test(code)) return code;
+  return named[code] || "";
+}
+
+hotkeys.forEach(id => {
+  showKey(id, state[id]);
+  $(id).addEventListener("keydown", event => {
+    if (event.code === "Tab" && !event.ctrlKey && !event.altKey && !event.metaKey) return;
+    event.preventDefault();
+    event.stopPropagation();
+    const mods = (event.metaKey ? "#" : "") + (event.ctrlKey ? "^" : "") + (event.altKey ? "!" : "") + (event.shiftKey ? "+" : "");
+    if (!mods && event.code === "Backspace") return showKey(id, "");
+    if (!mods && event.code === "Escape") return $(id).blur();
+    const main = keyName(event.code);
+    // A plain or Shift-only key would block normal typing.
+    if (main && (/^[#^!]/.test(mods) || /^F\d+$/.test(main))) showKey(id, mods + main);
+  });
+});
+
+toggles.forEach(id => $(id).checked = state[id]);
+fields.forEach(id => $(id).value = state[id]);
+
+function setEverything(path) { $("everything").value = path; }
+
+document.querySelectorAll("nav button").forEach(button => button.onclick = () => {
+  document.querySelectorAll("nav button, section").forEach(e => e.classList.remove("on"));
+  button.classList.add("on");
+  $(button.dataset.page).classList.add("on");
+});
+
+$("browse").onclick = () => send("browse");
+$("cancel").onclick = () => send("close");
+document.addEventListener("keydown", event => { if (event.code === "Escape") send("close"); });
+
+$("save").onclick = () => {
+  const paste = $("pasteHotkey").dataset.key, jump = $("jumpHotkey").dataset.key;
+  if (!paste && !jump) return $("error").textContent = "Set at least one shortcut.";
+  if (paste === jump) return $("error").textContent = "The two shortcuts must differ.";
+  const values = {
+    paste_hotkey: paste, jump_hotkey: jump, quotes: $("quotes").value,
+    keep_on_clipboard: +$("keepOnClipboard").checked, everything: $("everything").value.trim().replace(/^"|"$/g, ""),
+    jump_folders_only: +$("jumpFoldersOnly").checked, jump_sort: $("jumpSort").value,
+    startup: +$("startup").checked, menu: +$("menu").checked
+  };
+  send("save\n" + Object.entries(values).map(([k, v]) => k + "=" + v).join("\n"));
+};
+</script>
+</body>
+</html>
