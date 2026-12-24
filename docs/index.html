@@ -6,46 +6,73 @@
 <title>Everything Everything: jump to folders and paste paths with Everything</title>
 <meta name="description" content="A small Windows companion for Everything by voidtools. Jump to any folder in Explorer and file dialogs, or paste a file's full path where your cursor is.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="ww.css">
 <style>
-:root { --main:#047857; }
-@media screen and (prefers-color-scheme:dark) { :root:root:root { --main:#34d399; } }
-.wrap { max-width:1184px; }
-.site-head .name { display:flex; align-items:center; gap:8px; }
-.site-foot { flex-wrap:nowrap; font-size:14px; line-height:20px; }
-video { width:100%; border-radius:var(--r); box-shadow:0 0 0 1px var(--hair); }
-.watch .card + .card { margin-top:24px; }
-.band { background:var(--card); box-shadow:0 0 0 100vmax var(--card); clip-path:inset(0 -100vmax); padding-block:48px; }
-section h2, .split > * > :first-child { margin-top:0; }
-.split { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:16px 48px; align-items:start; }
-details { margin-top:0; border-top:1px solid var(--hair); }
-details:last-child { border-bottom:1px solid var(--hair); }
-summary { cursor:pointer; font-weight:600; padding-block:12px; border-radius:var(--r); }
-details p { margin:0 0 16px; }
-@media (max-width:760px) { .split { grid-template-columns:minmax(0,1fr); } .band { padding-block:32px; } }
+:root { color-scheme:light; --ink:#111827; --muted:#4b5563; --paper:#fbfcfc; --tile:#eef5f2; --line:#dde6e2; --green:#047857; --mint:#34d399;
+  font:100%/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:var(--paper); color:var(--ink); }
+a { color:var(--green); text-underline-offset:.2em; }
+:focus-visible { outline:3px solid var(--green); outline-offset:3px; }
+h1,h2,h3 { font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif; letter-spacing:-.025em; line-height:1.1; margin:0 0 .5em; text-wrap:balance; }
+h1 { font-size:clamp(2.3rem,4.6vw,3.4rem); }
+h2 { font-size:clamp(1.7rem,3.4vw,2.4rem); }
+p { margin:0 0 1em; }
+.wrap { width:min(65rem,100% - 3rem); margin-inline:auto; }
+header,footer { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem; padding-block:1.1rem; }
+.brand { display:flex; align-items:center; gap:.6rem; font-weight:700; color:var(--ink); text-decoration:none; }
+nav { display:flex; gap:1.4rem; } nav a { color:var(--muted); text-decoration:none; }
+.hero { padding-block:clamp(2rem,5vw,3.5rem) 1.5rem; }
+.watch { padding-bottom:2rem; }
+figure.card { margin:0; min-width:0; padding:1.2rem; } .card h2 { font-size:1.35rem; }
+.watch .card + .card { margin-top:1.5rem; }
+.watch video { display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:10px; }
+.steps { margin:.9rem 0 0; padding-left:1.4rem; }
+.lede { font-size:1.2rem; color:var(--muted); }
+.action { display:inline-flex; align-items:center; min-height:48px; padding:0 1.3rem; border-radius:10px; background:var(--green); color:#fff; font-weight:650; text-decoration:none; }
+.small { font-size:.92rem; color:var(--muted); margin-top:.9rem; }
+.demo { background:var(--ink); color:#e5e7eb; border-radius:16px; padding:1.5rem; min-width:0; }
+.demo .label { color:var(--mint); font-weight:650; margin:0 0 .4rem; }
+.field { background:#1f2937; border-radius:8px; padding:.6rem .8rem; font:.88rem/1.5 "Cascadia Code",Consolas,monospace; margin-bottom:1.2rem; overflow-wrap:anywhere; }
+.field:last-child { margin-bottom:0; }
+.caret { display:inline-block; width:2px; height:1.1em; vertical-align:text-bottom; background:var(--mint); }
+@media (prefers-reduced-motion:no-preference) { .caret { animation:blink 1s steps(1) infinite; } }
+@keyframes blink { 50% { opacity:0; } }
+section.band { background:var(--tile); padding-block:clamp(2.5rem,6vw,4.5rem); }
+section.plain { padding-block:clamp(2.5rem,6vw,4.5rem); }
+.two { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; }
+.card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:1.5rem; }
+.card h3 { font-size:1.3rem; } .card ol { margin:0; padding-left:1.2rem; }
+kbd { font:600 .85em "Segoe UI",sans-serif; border:1px solid var(--line); border-bottom-width:3px; border-radius:6px; padding:0 .45rem; background:#fff; }
+.split { display:grid; grid-template-columns:.8fr 1.2fr; gap:2rem; align-items:start; }
+.split h3 { font-size:1.2rem; margin-top:.4rem; } li { margin-bottom:.35rem; }
+code { font:.9em "Cascadia Code",Consolas,monospace; background:var(--tile); border-radius:5px; padding:0 .3rem; overflow-wrap:anywhere; }
+.lede a { color:inherit; }
+details { border-top:1px solid var(--line); } details:last-child { border-bottom:1px solid var(--line); }
+summary { cursor:pointer; font-weight:650; padding-block:.9rem; }
+footer { border-top:1px solid var(--line); color:var(--muted); font-size:.95rem; }
+@media (max-width:48rem) { .hero,.two,.split { grid-template-columns:1fr; gap:1.5rem; } }
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<div class="wrap">
-<header class="site-head">
-  <a class="name" href="./"><img src="icon.svg" alt="" width="24" height="24">Everything Everything</a>
+<header class="wrap">
+  <a class="brand" href="./"><img src="icon.svg" alt="" width="32" height="32">Everything Everything</a>
   <nav aria-label="Main"><a href="#how">How it works</a><a href="#install">Set up</a><a href="https://www.voidtools.com/">Get Everything</a><a href="https://github.com/wayanlw/everything-everything">GitHub</a></nav>
 </header>
-<main id="main">
-  <div class="hero">
+<main>
+  <div class="hero wrap">
     <h1>Stop clicking through folders to find your files.</h1>
-    <p class="lead"><strong>Saving a file?</strong> Search for the folder, and your Save window goes there.<br>
+    <p class="lede"><strong>Saving a file?</strong> Search for the folder, and your Save window goes there.<br>
       <strong>Writing to someone, or an AI chat?</strong> Search for the file, and its location is typed for you.</p>
-    <div class="row"><a class="btn" href="https://github.com/wayanlw/everything-everything/releases/latest/download/everything-everything.exe">Download for Windows</a></div>
-    <p class="cap">Works with the free search tool <a href="https://www.voidtools.com/">Everything by voidtools</a>, which you need installed. Free. 1.4 MB.</p>
+    <a class="action" href="https://github.com/wayanlw/everything-everything/releases/latest/download/everything-everything.exe">Download for Windows</a>
+    <p class="small">Works with the free search tool <a href="https://www.voidtools.com/">Everything by voidtools</a>, which you need installed. Free. 1.4 MB.</p>
   </div>
 
-  <section class="watch" id="watch" aria-label="Watch how it works">
+  <section class="wrap watch" id="watch" aria-label="Watch how it works">
       <figure class="card">
         <h2>Save into the right folder</h2>
         <video src="jump.mp4" poster="jump.jpg" width="1280" height="416" autoplay muted loop playsinline controls preload="metadata" aria-label="Screen recording: in an Excel Save As window, a shortcut opens Everything, and the window jumps to the chosen folder."></video>
-        <ol>
+        <ol class="steps">
           <li>In your Save window, press your shortcut.</li>
           <li>Type part of the name, click the result, then press Enter.</li>
           <li>The Save window jumps to that folder.</li>
@@ -54,21 +81,21 @@ details p { margin:0 0 16px; }
       <figure class="card">
         <h2>Type a file’s location</h2>
         <video src="paste.mp4" poster="paste.jpg" width="1140" height="560" autoplay muted loop playsinline controls preload="metadata" aria-label="Screen recording: in an AI chat message, a shortcut opens Everything, and the chosen file’s full location appears in the message."></video>
-        <ol>
+        <ol class="steps">
           <li>Where you are typing, press your shortcut.</li>
           <li>Type part of the name, click the result, then press Enter.</li>
           <li>The file’s location appears in your message.</li>
         </ol>
-        <p class="cap">Only the location is typed, as text. The file itself is not sent.</p>
+        <p class="small">Only the location is typed, as text. The file itself is not sent.</p>
       </figure>
   </section>
-  <p class="cap">The shortcuts shown (Ctrl+Alt+F and Ctrl+Alt+E) are examples; you choose your own. The app presses Ctrl+Shift+C and Ctrl+V for you.</p>
+  <p class="wrap small">The shortcuts shown (Ctrl+Alt+F and Ctrl+Alt+E) are examples; you choose your own. The app presses Ctrl+Shift+C and Ctrl+V for you.</p>
   <script>if (matchMedia('(prefers-reduced-motion:reduce)').matches) document.querySelectorAll('video').forEach(v => { v.autoplay = false; v.pause(); });</script>
 
-  <section id="problem">
-    <div>
+  <section class="plain" id="problem">
+    <div class="wrap">
       <h2>The problem</h2>
-      <p><a href="https://www.voidtools.com/">Everything</a> finds any file on your PC almost instantly. But finding it is only half the job. You still have to get there.</p>
+      <p class="lede"><a href="https://www.voidtools.com/">Everything</a> finds any file on your PC almost instantly. But finding it is only half the job. You still have to get there.</p>
       <div class="two">
         <div class="card"><h3>Saving or opening a file</h3><p>The Save window opens in the wrong folder. You click through folder after folder, even though you know the name of the one you want.</p></div>
         <div class="card"><h3>Telling someone where a file is</h3><p>An AI chat or email needs the file’s full location. You search, copy it, switch back and paste, and lose whatever you had copied before.</p></div>
@@ -77,7 +104,7 @@ details p { margin:0 0 16px; }
   </section>
 
   <section class="band" id="how">
-    <div>
+    <div class="wrap">
       <h2>The fix: two keyboard shortcuts</h2>
       <p>A <em>shortcut</em> is a set of keys you press together, such as <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>J</kbd>. You choose your own.</p>
       <div class="two">
@@ -102,12 +129,12 @@ details p { margin:0 0 16px; }
           </ol>
         </div>
       </div>
-      <p class="cap">Changed your mind? Press <kbd>Esc</kbd> to close the search window.</p>
+      <p class="small">Changed your mind? Press <kbd>Esc</kbd> to close the search window.</p>
     </div>
   </section>
 
-  <section id="install">
-    <div class="split">
+  <section class="plain" id="install">
+    <div class="wrap split">
       <div>
         <h2>Set it up, step by step</h2>
         <p>About five minutes, once. You need a Windows 10 or 11 PC.</p>
@@ -141,7 +168,7 @@ details p { margin:0 0 16px; }
   </section>
 
   <section class="band">
-    <div class="split">
+    <div class="wrap split">
       <h2>Common questions</h2>
       <div>
         <details><summary>Which file managers work?</summary><p>File Explorer, Open and Save dialogs, Total Commander, Directory Opus, Double Commander, FreeCommander, Q-Dir, XYplorer, xplorer² and Altap Salamander.</p></details>
@@ -153,8 +180,8 @@ details p { margin:0 0 16px; }
     </div>
   </section>
 
-  <section>
-    <div class="split">
+  <section class="plain">
+    <div class="wrap split">
       <h2>Thank you, voidtools</h2>
       <div>
         <p><a href="https://www.voidtools.com/">Everything</a> by voidtools (David Carpenter) is what makes this possible. This project is independent and is not made or endorsed by voidtools.</p>
@@ -163,7 +190,6 @@ details p { margin:0 0 16px; }
     </div>
   </section>
 </main>
-<footer class="site-foot"><span>Everything Everything · For Windows</span><a href="https://github.com/wayanlw/everything-everything">Source on GitHub</a><svg class="mark" viewBox="0 0 1411.6 493" fill="currentColor" role="img" aria-label="ww"><path d="M152 493 0 0H132L214.6 302.6L304.4 0H410.6L500.4 300.6L584 0H716.6L563.6 493H452.6L358 176.2L264.6 493ZM847 493 695 0H827L909.6 302.6L999.4 0H1105.6L1195.4 300.6L1279 0H1411.6L1258.6 493H1147.6L1053 176.2L959.6 493Z"/></svg></footer>
-</div>
+<footer class="wrap"><span>Everything Everything · For Windows</span><a href="https://github.com/wayanlw/everything-everything">Source on GitHub</a></footer>
 </body>
 </html>
