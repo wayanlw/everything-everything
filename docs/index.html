@@ -19,11 +19,12 @@ video { width:100%; border-radius:var(--r); box-shadow:0 0 0 1px var(--hair); }
 .band { background:var(--card); box-shadow:0 0 0 100vmax var(--card); clip-path:inset(0 -100vmax); padding-block:48px; }
 section h2, .split > * > :first-child { margin-top:0; }
 .split { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:32px 48px; align-items:start; }
+.problem-cards { grid-template-columns:repeat(3,minmax(0,1fr)); }
 details { margin-top:0; border-top:1px solid var(--hair); }
 details:last-child { border-bottom:1px solid var(--hair); }
 summary { cursor:pointer; font-weight:600; padding-block:16px; border-radius:var(--r); }
 details p { margin:0 0 16px; }
-@media (max-width:760px) { .split { grid-template-columns:minmax(0,1fr); } .band { padding-block:32px; } }
+@media (max-width:760px) { .problem-cards, .split { grid-template-columns:minmax(0,1fr); } .band { padding-block:32px; } }
 </style>
 </head>
 <body>
@@ -69,16 +70,17 @@ details p { margin:0 0 16px; }
         <p class="cap">Select your files in Windows Explorer or FreeCommander, press your Copy to or Move to shortcut, then find the destination in Everything.</p>
       </figure>
   </section>
-  <p class="cap">The shortcuts shown (Ctrl+Alt+F and Ctrl+Alt+E) are examples; you choose your own. The app presses Ctrl+Shift+C and Ctrl+V for you.</p>
+  <p class="cap">Choose your own shortcuts in Settings. The shortcuts shown in the demos are examples.</p>
   <script>if (matchMedia('(prefers-reduced-motion:reduce)').matches) document.querySelectorAll('video').forEach(v => { v.autoplay = false; v.pause(); });</script>
 
   <section id="problem">
     <div>
       <h2>The problem</h2>
-      <p><a href="https://www.voidtools.com/">Everything</a> finds any file on your PC almost instantly. But finding it is only half the job. You still have to get there.</p>
-      <div class="two">
+      <p><a href="https://www.voidtools.com/">Everything</a> finds any file on your PC almost instantly. Once you find a file or folder, you may still need to open the folder, share its path, or get files into it.</p>
+      <div class="two problem-cards">
         <div class="card"><h3>Saving or opening a file</h3><p>The Save window opens in the wrong folder. You click through folder after folder, even though you know the name of the one you want.</p></div>
         <div class="card"><h3>Telling someone where a file is</h3><p>An AI chat or email needs the file’s full location. You search, copy it, switch back and paste, and lose whatever you had copied before.</p></div>
+        <div class="card"><h3>Copying or moving files</h3><p>You have the files selected, but still have to open another folder and navigate to the destination before you can paste them.</p></div>
       </div>
     </div>
   </section>
@@ -148,8 +150,8 @@ details p { margin:0 0 16px; }
         </ol>
         <h3>3. Choose your shortcuts</h3>
         <ol>
-          <li>A settings window opens. Click <strong>Jump to folder</strong> on the left, click the Shortcut box and press the keys you want.</li>
-          <li>Assign different keys under <strong>Paste path</strong> and <strong>Copy / Move</strong> for the actions you want to use.</li>
+          <li>A settings window opens. Choose <strong>Jump to folder</strong>, <strong>Paste path</strong>, or <strong>Copy / Move</strong> for the action you want to use.</li>
+          <li>Click its shortcut box and press the keys you want. If you set up more than one action, give each a different shortcut.</li>
           <li><strong>Start with Windows</strong> (under <strong>General</strong>) is already on, so the app is always ready. Turn it off if you prefer.</li>
           <li>Click <strong>Save</strong>. Done.</li>
         </ol>
