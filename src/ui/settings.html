@@ -37,6 +37,7 @@
   <button class="on" data-page="general">General</button>
   <button data-page="jump">Jump to folder</button>
   <button data-page="paste">Paste path</button>
+  <button data-page="transfer">Copy / Move</button>
   <button data-page="about">About</button>
 </nav>
 <div class="right">
@@ -69,6 +70,15 @@
     </div>
     <label class="row"><span>Keep the path on the clipboard<small>Otherwise your previous clipboard is restored</small></span><input type="checkbox" id="keepOnClipboard"></label>
   </section>
+  <section id="transfer">
+    <h1>Copy to and Move to</h1>
+    <p>Select files or folders in Windows Explorer or FreeCommander, press a shortcut, and choose a destination in Everything.</p>
+    <div class="row"><label for="copyHotkey">Copy to shortcut<small>Backspace clears</small></label><input type="text" class="key" id="copyHotkey" readonly></div>
+    <div class="row"><label for="moveHotkey">Move to shortcut<small>Backspace clears</small></label><input type="text" class="key" id="moveHotkey" readonly></div>
+    <label class="row"><span>Confirm before copying</span><input type="checkbox" id="confirmCopy"></label>
+    <label class="row"><span>Confirm before moving</span><input type="checkbox" id="confirmMove"></label>
+    <label class="row"><span>Search folders only<small>When off, picking a file uses its parent folder</small></span><input type="checkbox" id="transferFoldersOnly"></label>
+  </section>
   <section id="about">
     <h1>Everything Everything</h1>
     <p>A companion for <b>Everything</b>, the file search by <b>voidtools</b> (David Carpenter).
@@ -86,9 +96,9 @@
 const state = __STATE__;
 const $ = id => document.getElementById(id);
 const send = message => chrome.webview.postMessage(message);
-const toggles = ["startup", "menu", "jumpFoldersOnly", "keepOnClipboard"];
+const toggles = ["startup", "menu", "jumpFoldersOnly", "keepOnClipboard", "confirmCopy", "confirmMove", "transferFoldersOnly"];
 const fields = ["everything", "jumpSort", "quotes"];
-const hotkeys = ["jumpHotkey", "pasteHotkey"];
+const hotkeys = ["jumpHotkey", "pasteHotkey", "copyHotkey", "moveHotkey"];
 const named = { Space:"Space", Tab:"Tab", Enter:"Enter", Insert:"Insert", Delete:"Delete", Home:"Home", End:"End",
   PageUp:"PgUp", PageDown:"PgDn", ArrowUp:"Up", ArrowDown:"Down", ArrowLeft:"Left", ArrowRight:"Right",
   Backquote:"`", Minus:"-", Equal:"=", BracketLeft:"[", BracketRight:"]", Backslash:"\\",
@@ -145,11 +155,16 @@ $("cancel").onclick = () => send("close");
 document.addEventListener("keydown", event => { if (event.code === "Escape") send("close"); });
 
 $("save").onclick = () => {
-  const paste = $("pasteHotkey").dataset.key, jump = $("jumpHotkey").dataset.key;
-  if (!paste && !jump) return $("error").textContent = "Set at least one shortcut.";
-  if (paste === jump) return $("error").textContent = "The two shortcuts must differ.";
+  const keys = hotkeys.map(id => $(id).dataset.key);
+  const [jump, paste, copy, move] = keys;
+  const assigned = keys.filter(Boolean);
+  if (!assigned.length) return $("error").textContent = "Set at least one shortcut.";
+  if (new Set(assigned).size !== assigned.length) return $("error").textContent = "Each shortcut must differ.";
   const values = {
     paste_hotkey: paste, jump_hotkey: jump, quotes: $("quotes").value,
+    copy_hotkey: copy, move_hotkey: move,
+    confirm_copy: +$("confirmCopy").checked, confirm_move: +$("confirmMove").checked,
+    transfer_folders_only: +$("transferFoldersOnly").checked,
     keep_on_clipboard: +$("keepOnClipboard").checked, everything: $("everything").value.trim().replace(/^"|"$/g, ""),
     jump_folders_only: +$("jumpFoldersOnly").checked, jump_sort: $("jumpSort").value,
     startup: +$("startup").checked, menu: +$("menu").checked

@@ -15,6 +15,11 @@ LoadConfig() {
     return {
         pasteHotkey: ReadSetting("paste_hotkey", ReadSetting("hotkey")),   ; "hotkey" is the 1.x name
         jumpHotkey: ReadSetting("jump_hotkey"),
+        copyHotkey: ReadSetting("copy_hotkey"),
+        moveHotkey: ReadSetting("move_hotkey"),
+        confirmCopy: ReadSetting("confirm_copy", "1") = "1",
+        confirmMove: ReadSetting("confirm_move", "1") = "1",
+        transferFoldersOnly: ReadSetting("transfer_folders_only", "1") = "1",
         quotes: ReadSetting("quotes", "spaces"),   ; never | spaces | always
         keepOnClipboard: ReadSetting("keep_on_clipboard", "0") = "1",
         everything: ReadSetting("everything"),
@@ -27,20 +32,36 @@ LoadConfig() {
 ; Returns false if nothing is set or a shortcut could not be registered.
 EnableHotkeys() {
     registered := true
-    for pair in [[Config.pasteHotkey, OpenPaste], [Config.jumpHotkey, OpenJump]] {
+    anyRegistered := false
+    for pair in [[Config.pasteHotkey, OpenPaste, false], [Config.jumpHotkey, OpenJump, false],
+        [Config.copyHotkey, StartTransfer.Bind("copy"), true], [Config.moveHotkey, StartTransfer.Bind("move"), true]] {
         if (pair[1] = "")
             continue
-        try Hotkey(pair[1], pair[2], "On")
-        catch
+        try {
+            if pair[3]
+                HotIf(TransferSourceActive)
+            Hotkey(pair[1], pair[2], "On")
+            anyRegistered := true
+        } catch
             registered := false
+        finally
+            HotIf()
     }
-    return registered && (Config.pasteHotkey != "" || Config.jumpHotkey != "")
+    return registered && anyRegistered
 }
 
 DisableHotkeys() {
     for key in [Config.pasteHotkey, Config.jumpHotkey]
         if (key != "")
             try Hotkey(key, "Off")
+    HotIf(TransferSourceActive)
+    try {
+        for key in [Config.copyHotkey, Config.moveHotkey]
+            if (key != "")
+                try Hotkey(key, "Off")
+    } finally {
+        HotIf()
+    }
 }
 
 StartupLink() {
@@ -72,6 +93,16 @@ RepairStartup() {
         ; In script mode the target is AutoHotkey and the script is the argument.
         if !FileExist(target) || (arguments != "" && !FileExist(Trim(arguments, '"')))
             SetStartup(true)
+    }
+}
+
+; The same for the right-click menu entry.
+RepairMenu() {
+    try {
+        command := RegRead(MenuKeys[1] "\command")
+        if RegExMatch(command, '^"([^"]+)"(?: "([^"]+)")?', &part)
+            && (!FileExist(part[1]) || (part[2] != "" && !FileExist(part[2])))
+            SetMenu(true)
     }
 }
 
@@ -117,6 +148,11 @@ ShowSettings() {
     state := "{"
         . '"pasteHotkey":' Json(Config.pasteHotkey)
         . ',"jumpHotkey":' Json(Config.jumpHotkey)
+        . ',"copyHotkey":' Json(Config.copyHotkey)
+        . ',"moveHotkey":' Json(Config.moveHotkey)
+        . ',"confirmCopy":' (Config.confirmCopy ? "true" : "false")
+        . ',"confirmMove":' (Config.confirmMove ? "true" : "false")
+        . ',"transferFoldersOnly":' (Config.transferFoldersOnly ? "true" : "false")
         . ',"quotes":' Json(Config.quotes)
         . ',"keepOnClipboard":' (Config.keepOnClipboard ? "true" : "false")
         . ',"everything":' Json(Config.everything)
@@ -185,7 +221,8 @@ HandleSettingsMessage(message) {
             values[SubStr(line, 1, split - 1)] := SubStr(line, split + 1)
     }
     try {
-        for key in ["paste_hotkey", "jump_hotkey", "quotes", "keep_on_clipboard", "everything", "jump_folders_only", "jump_sort"]
+        for key in ["paste_hotkey", "jump_hotkey", "quotes", "keep_on_clipboard", "everything", "jump_folders_only", "jump_sort",
+            "copy_hotkey", "move_hotkey", "confirm_copy", "confirm_move", "transfer_folders_only"]
             IniWrite(values[key], IniFile, "settings", key)
         SetStartup(values["startup"] = "1")
         SetMenu(values["menu"] = "1")

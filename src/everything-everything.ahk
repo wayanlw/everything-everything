@@ -5,12 +5,15 @@
 ;@Ahk2Exe-SetMainIcon ..\assets\everything-everything.ico
 ;@Ahk2Exe-SetName Everything Everything
 ;@Ahk2Exe-SetDescription Everything Everything`, for Everything by voidtools
-;@Ahk2Exe-SetVersion 2.0.0
+;@Ahk2Exe-SetVersion 2.1.0
 
 #Include lib\WebView2\WebView2.ahk
 #Include picker.ahk
 #Include jump-to-folder.ahk
 #Include settings.ahk
+#Include transfer-source.ahk
+#Include file-transfer.ahk
+#Include transfer-picker.ahk
 
 AppName := "Everything Everything"
 IniFile := A_ScriptDir "\settings.ini"
@@ -39,6 +42,7 @@ OnMessage(QuitMessage, (*) => SetTimer(() => ExitApp(), -10))
 
 Config := LoadConfig()
 RepairStartup()
+RepairMenu()
 
 if !A_IsCompiled
     TraySetIcon(A_ScriptDir "\..\assets\everything-everything.ico")

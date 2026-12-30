@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Everything Everything: jump to folders and paste paths with Everything</title>
-<meta name="description" content="A small Windows companion for Everything by voidtools. Jump to any folder in Explorer and file dialogs, or paste a file's full path where your cursor is.">
+<title>Everything Everything: jump, paste, copy and move with Everything</title>
+<meta name="description" content="Use Everything search to jump to folders, paste full paths, and find a destination for copying or moving files in Windows Explorer and FreeCommander.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="ww.css">
 <style>
@@ -37,9 +37,10 @@ details p { margin:0 0 16px; }
   <div class="hero">
     <h1>Stop clicking through folders to find your files.</h1>
     <p class="lead"><strong>Saving a file?</strong> Search for the folder, and your Save window goes there.<br>
-      <strong>Writing to someone, or an AI chat?</strong> Search for the file, and its location is typed for you.</p>
+      <strong>Writing to someone, or an AI chat?</strong> Search for the file, and its location is typed for you.<br>
+      <strong>Copying or moving files?</strong> Select them in your file manager and search for the destination.</p>
     <div class="row"><a class="btn" href="https://github.com/wayanlw/everything-everything/releases/latest/download/everything-everything.exe">Download for Windows</a></div>
-    <p class="cap">Works with the free search tool <a href="https://www.voidtools.com/">Everything by voidtools</a>, which you need installed. Free. 1.4 MB.</p>
+    <p class="cap">Works with the free search tool <a href="https://www.voidtools.com/">Everything by voidtools</a>, which you need installed. Free.</p>
   </div>
 
   <section class="watch" id="watch" aria-label="Watch how it works">
@@ -62,6 +63,11 @@ details p { margin:0 0 16px; }
         </ol>
         <p class="cap">Only the location is typed, as text. The file itself is not sent.</p>
       </figure>
+      <figure class="card">
+        <h2>Copy or move files to a folder</h2>
+        <video src="copy-move.mp4" poster="copy-move.jpg" width="1280" height="720" autoplay muted loop playsinline controls preload="metadata" aria-label="Screen demonstration of copying and moving playlists from Windows Explorer to an Archive folder found in Everything."></video>
+        <p class="cap">Select your files in Windows Explorer or FreeCommander, press your Copy to or Move to shortcut, then find the destination in Everything.</p>
+      </figure>
   </section>
   <p class="cap">The shortcuts shown (Ctrl+Alt+F and Ctrl+Alt+E) are examples; you choose your own. The app presses Ctrl+Shift+C and Ctrl+V for you.</p>
   <script>if (matchMedia('(prefers-reduced-motion:reduce)').matches) document.querySelectorAll('video').forEach(v => { v.autoplay = false; v.pause(); });</script>
@@ -79,7 +85,7 @@ details p { margin:0 0 16px; }
 
   <section class="band" id="how">
     <div>
-      <h2>The fix: two keyboard shortcuts</h2>
+      <h2>What you can do with a shortcut</h2>
       <p>A <em>shortcut</em> is a set of keys you press together, such as <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>J</kbd>. You choose your own.</p>
       <div class="two">
         <div class="card">
@@ -102,6 +108,17 @@ details p { margin:0 0 16px; }
             <li>The file’s full location, such as <code>D:\Reports\plan.docx</code>, appears where you were typing.</li>
           </ol>
         </div>
+      </div>
+      <div class="card">
+        <h3>Copy to or Move to</h3>
+        <p>Use Everything to find a destination for files and folders you select in <strong>Windows Explorer</strong> or <strong>FreeCommander</strong>.</p>
+        <ol>
+          <li>In Settings, open <strong>Copy / Move</strong> and assign a shortcut for each action you want to use.</li>
+          <li>Select the files or folders in your file manager, then press your Copy to or Move to shortcut.</li>
+          <li>Search for the destination folder in Everything. Select it and press <kbd>Enter</kbd>, or double-click it.</li>
+          <li>Check the action, item count, and destination, then confirm.</li>
+        </ol>
+        <p>Confirmation is on by default and can be turned off separately for each action. The destination search shows folders by default. To search by a filename and use its parent folder, turn off <strong>Search folders only</strong>.</p>
       </div>
       <p class="cap">Changed your mind? Press <kbd>Esc</kbd> to close the search window.</p>
     </div>
@@ -132,7 +149,7 @@ details p { margin:0 0 16px; }
         <h3>3. Choose your shortcuts</h3>
         <ol>
           <li>A settings window opens. Click <strong>Jump to folder</strong> on the left, click the Shortcut box and press the keys you want.</li>
-          <li>Do the same under <strong>Paste path</strong>, using different keys.</li>
+          <li>Assign different keys under <strong>Paste path</strong> and <strong>Copy / Move</strong> for the actions you want to use.</li>
           <li><strong>Start with Windows</strong> (under <strong>General</strong>) is already on, so the app is always ready. Turn it off if you prefer.</li>
           <li>Click <strong>Save</strong>. Done.</li>
         </ol>
@@ -145,8 +162,8 @@ details p { margin:0 0 16px; }
     <div class="split">
       <h2>Common questions</h2>
       <div>
-        <details><summary>Which file managers work?</summary><p>File Explorer, Open and Save dialogs, Total Commander, Directory Opus, Double Commander, FreeCommander, Q-Dir, XYplorer, xplorer² and Altap Salamander.</p></details>
-        <details><summary>Does it replace Everything?</summary><p>No. Everything does all the searching. This app only takes your choice back to the window you came from.</p></details>
+        <details><summary>Which file managers work?</summary><p>Copy to and Move to support Windows Explorer and FreeCommander. Jump to folder also works in Open and Save dialogs and supports Total Commander, Directory Opus, Double Commander, Q-Dir, XYplorer, xplorer&sup2; and Altap Salamander.</p></details>
+        <details><summary>Does it replace Everything?</summary><p>No. Everything does all the searching. This app uses your selection to jump to a folder, paste a path, or transfer the items you selected.</p></details>
         <details><summary>Can I keep the path on the clipboard?</summary><p>Yes. Turn it on under Paste path in Settings. Otherwise your previous clipboard is restored.</p></details>
         <details><summary>Why is nothing pasted into Explorer’s address bar?</summary><p>Explorer closes the address bar when it loses focus. Keep the path on the clipboard, click the address bar and press <kbd>Ctrl</kbd>+<kbd>V</kbd>.</p></details>
         <details><summary>What can’t it do?</summary><p>It cannot type into apps running as administrator. On Windows 11 the optional right-click entry is under “Show more options”.</p></details>

@@ -12,10 +12,13 @@ This project is independent and is not made or endorsed by voidtools.
 |---|---|---|
 | Jump to folder | Explorer, Open and Save dialogs, file managers | Goes to the folder of the item you pick |
 | Paste path | Anywhere | Pastes the item's full path at the cursor |
+| Copy to / Move to | Windows Explorer, FreeCommander | Transfers the selected files or folders to a destination you find in Everything |
 
 Press the shortcut, search in Everything, then press Enter or double-click a result. Esc cancels.
 
-Supported file managers: Total Commander, Directory Opus, Double Commander, FreeCommander, Q-Dir, XYplorer, xplorer² and Altap Salamander. For a Total Commander button, use the command `everything-everything.exe` with the parameter `-jump`.
+For Copy to or Move to, assign a shortcut under **Copy / Move** in Settings. Select files or folders in Windows Explorer or FreeCommander, press the shortcut, then pick a destination in Everything. Check the action, item count, and destination before confirming. Windows handles file conflicts.
+
+File managers supported by Jump to folder: Total Commander, Directory Opus, Double Commander, FreeCommander, Q-Dir, XYplorer, xplorer² and Altap Salamander. For a Total Commander button, use the command `everything-everything.exe` with the parameter `-jump`.
 
 ## Install
 
@@ -28,6 +31,7 @@ Double-click the tray icon.
 - General: start with Windows (on by default, can be turned off), location of `Everything.exe`.
 - Jump to folder: shortcut, right-click menu entry, folders only, sort order.
 - Paste path: shortcut, quotes, keep on clipboard.
+- Copy to / Move to: assign either shortcut to enable it. Both actions ask for confirmation and search folders only by default. If you allow file results, picking a file uses its parent folder.
 
 Settings are saved in `settings.ini` next to the program.
 
